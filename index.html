@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>나의 묵상 정원 🌿</title>
+    <!-- 세종글꽃체 웹폰트 (눈누) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fonts-archive/SejongGeulggot/SejongGeulggot.css" type="text/css"/>
+    <!-- 본문용 보조 폰트 (Pretendard) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" type="text/css"/>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --sage-green: #9CB686;
+            --soft-green: #C5D5A9;
+            --pale-green: #E8F0DC;
+            --cream: #FDF8F3;
+            --warm-beige: #F5EDE4;
+            --earth-brown: #8B7355;
+            --soft-brown: #A69076;
+            --text-dark: #4A4A4A;
+            --text-medium: #6B6B6B;
+            --shadow-soft: rgba(139, 115, 85, 0.15);
+        }
+
+        body {
+            font-family: 'Pretendard', 'SejongGeulggot', sans-serif;
+            background: linear-gradient(180deg, var(--pale-green) 0%, var(--cream) 50%, var(--warm-beige) 100%);
+            min-height: 100vh;
+            color: var(--text-dark);
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        /* 헤더 영역 */
+        .header {
+            text-align: center;
+            padding: 30px 20px 20px;
+            background: linear-gradient(180deg, rgba(197, 213, 169, 0.6) 0%, transparent 100%);
+        }
+
+        .header h1 {
+            font-family: 'SejongGeulggot', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--earth-brown);
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .header p {
+            font-size: 1.05rem;
+            color: var(--soft-brown);
+            font-weight: 500;
+        }
+
+        /* 정원 상태 영역 */
+        .garden-section {
+            background: var(--cream);
+            margin: 0 20px 25px;
+            border-radius: 24px;
+            padding: 30px 20px;
+            box-shadow: 0 8px 30px var(--shadow-soft);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .garden-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, var(--sage-green), var(--soft-green), var(--sage-green));
+            border-radius: 24px 24px 0 0;
+        }
+
+        .garden-display {
+            font-size: 5rem;
+            margin: 15px 0;
+            line-height: 1;
+            animation: gentleBounce 3s ease-in-out infinite;
+        }
+
+        @keyframes gentleBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .garden-status {
+            font-family: 'SejongGeulggot', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--earth-brown);
+            margin-bottom: 8px;
+        }
+
+        .record-count {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--pale-green);
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--sage-green);
+            margin-top: 10px;
+        }
+
+        .record-count span {
+            color: var(--earth-brown);
+            font-size: 1.4rem;
+        }
+
+        /* 폼 영역 */
+        .form-section {
+            background: white;
+            margin: 0 20px 25px;
+            border-radius: 24px;
+            padding: 28px 24px;
+            box-shadow: 0 8px 30px var(--shadow-soft);
+        }
+
+        .form-title {
+            font-family: 'SejongGeulggot', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--earth-brown);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 16px 18px;
+            font-size: 1.1rem;
+            font-family: 'Pretendard', 'SejongGeulggot', sans-serif;
+            border: 2px solid var(--soft-green);
+            border-radius: 16px;
+            background: var(--cream);
+            color: var(--text-dark);
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--sage-green);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(156, 182, 134, 0.2);
+        }
+
+        .form-group textarea {
+            min-height: 140px;
+            resize: vertical;
+            line-height: 1.8;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: var(--soft-brown);
+            opacity: 0.7;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            font-family: 'Pretendard', 'SejongGeulggot', sans-serif;
+            background: linear-gradient(135deg, var(--sage-green) 0%, #7A9B5D 100%);
+            color: white;
+            border: none;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(156, 182, 134, 0.4);
+            margin-top: 8px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(156, 182, 134, 0.5);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        /* 기록 리스트 영역 */
+        .list-section {
+            padding: 0 20px 40px;
+        }
+
+        .list-title {
+            font-family: 'SejongGeulggot', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--earth-brown);
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .record-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .record-card {
+            background: white;
+            border-radius: 20px;
+            padding: 22px;
+            box-shadow: 0 6px 25px var(--shadow-soft);
+            position: relative;
+            animation: fadeInUp 0.4s ease;
+            border-left: 5px solid var(--sage-green);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .record-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .record-date {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--sage-green);
+            background: var(--pale-green);
+            padding: 6px 14px;
+            border-radius: 20px;
+        }
+
+        .delete-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: none;
+            background: #FFE5E5;
+            color: #D88;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .delete-btn:hover {
+            background: #FFCCCC;
+            transform: scale(1.1);
+        }
+
+        .record-verse {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--earth-brown);
+            margin-bottom: 10px;
+            padding-left: 12px;
+            border-left: 3px solid var(--soft-green);
+        }
+
+        .record-content {
+            font-size: 1.1rem;
+            color: var(--text-medium);
+            line-height: 1.9;
+            white-space: pre-wrap;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 50px 20px;
+            color: var(--soft-brown);
+            font-size: 1.1rem;
+        }
+
+        .empty-message .emoji {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        /* 토스트 메시지 */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--earth-brown);
+            color: white;
+            padding: 16px 28px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 500;
+            box-shadow: 0 6px 25px rgba(0,0,0,0.2);
+            opacity: 0;
+            transition: all 0.4s ease;
+            z-index: 1000;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* 삭제 확인 모달 */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.4);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal {
+            background: white;
+            border-radius: 24px;
+            padding: 30px;
+            max-width: 320px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .modal-emoji {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .modal h3 {
+            font-size: 1.3rem;
+            color: var(--earth-brown);
+            margin-bottom: 10px;
+        }
+
+        .modal p {
+            font-size: 1rem;
+            color: var(--text-medium);
+            margin-bottom: 25px;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .modal-btn {
+            flex: 1;
+            padding: 14px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            font-family: 'Pretendard', 'SejongGeulggot', sans-serif;
+            border: none;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .modal-btn.cancel {
+            background: var(--warm-beige);
+            color: var(--text-dark);
+        }
+
+        .modal-btn.confirm {
+            background: #E57373;
+            color: white;
+        }
+
+        .modal-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* 반응형 */
+        @media (min-width: 600px) {
+            .header h1 {
+                font-size: 2.5rem;
+            }
+
+            .garden-display {
+                font-size: 6rem;
+            }
+
+            .form-section,
+            .garden-section {
+                max-width: 500px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .list-section {
+                max-width: 500px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+        }
+
+        /* 관리자 로그인 버튼 */
+        .admin-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            border: none;
+            background: var(--earth-brown);
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(139, 115, 85, 0.4);
+            transition: all 0.3s ease;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .admin-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(139, 115, 85, 0.5);
+        }
+
+        .admin-btn.logged-in {
+            background: var(--sage-green);
+        }
+
+        /* 로그인 모달 */
+        .login-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.4);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1001;
+            padding: 20px;
+        }
+
+        .login-modal-overlay.show {
+            display: flex;
+        }
+
+        .login-modal {
+            background: white;
+            border-radius: 24px;
+            padding: 30px;
+            max-width: 320px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .login-modal-emoji {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .login-modal h3 {
+            font-family: 'SejongGeulggot', serif;
+            font-size: 1.4rem;
+            color: var(--earth-brown);
+            margin-bottom: 8px;
+        }
+
+        .login-modal p {
+            font-size: 0.95rem;
+            color: var(--text-medium);
+            margin-bottom: 20px;
+        }
+
+        .login-input {
+            width: 100%;
+            padding: 16px 18px;
+            font-size: 1.1rem;
+            font-family: 'Pretendard', sans-serif;
+            border: 2px solid var(--soft-green);
+            border-radius: 16px;
+            background: var(--cream);
+            color: var(--text-dark);
+            text-align: center;
+            letter-spacing: 8px;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .login-input:focus {
+            outline: none;
+            border-color: var(--sage-green);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(156, 182, 134, 0.2);
+        }
+
+        .login-input.error {
+            border-color: #E57373;
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-5px); }
+            40%, 80% { transform: translateX(5px); }
+        }
+
+        .login-modal-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .login-btn {
+            flex: 1;
+            padding: 14px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            font-family: 'Pretendard', 'SejongGeulggot', sans-serif;
+            border: none;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .login-btn.cancel {
+            background: var(--warm-beige);
+            color: var(--text-dark);
+        }
+
+        .login-btn.submit {
+            background: var(--sage-green);
+            color: white;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* 폼 섹션 숨김 (비로그인 시) */
+        .form-section.hidden {
+            display: none;
+        }
+
+        /* 삭제 버튼 숨김 (비로그인 시) */
+        .delete-btn.hidden {
+            display: none;
+        }
+
+        /* 로그인 안내 메시지 */
+        .login-notice {
+            background: var(--pale-green);
+            margin: 0 20px 25px;
+            border-radius: 24px;
+            padding: 24px;
+            text-align: center;
+            box-shadow: 0 8px 30px var(--shadow-soft);
+        }
+
+        .login-notice p {
+            font-size: 1.05rem;
+            color: var(--earth-brown);
+            margin-bottom: 15px;
+        }
+
+        .login-notice-btn {
+            padding: 12px 28px;
+            font-size: 1rem;
+            font-weight: 600;
+            font-family: 'Pretendard', 'SejongGeulggot', sans-serif;
+            background: var(--earth-brown);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .login-notice-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(139, 115, 85, 0.4);
+        }
+
+        .login-notice.hidden {
+            display: none;
+        }
+
+        @media (min-width: 600px) {
+            .login-notice {
+                max-width: 500px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 헤더 -->
+    <header class="header">
+        <h1>나의 묵상 정원</h1>
+        <p>말씀으로 가꾸는 마음의 정원</p>
+    </header>
+
+    <!-- 정원 상태 -->
+    <section class="garden-section">
+        <div class="garden-display" id="gardenDisplay">🌱</div>
+        <div class="garden-status" id="gardenStatus">씨앗을 심었어요</div>
+        <div class="record-count">
+            📝 묵상 기록 <span id="totalCount">0</span>개
+        </div>
+    </section>
+
+    <!-- 로그인 안내 (비로그인 시 표시) -->
+    <section class="login-notice" id="loginNotice">
+        <p>🔐 묵상을 기록하려면 관리자 로그인이 필요해요</p>
+        <button class="login-notice-btn" onclick="openLoginModal()">관리자 로그인</button>
+    </section>
+
+    <!-- 글쓰기 폼 (로그인 시에만 표시) -->
+    <section class="form-section hidden" id="formSection">
+        <h2 class="form-title">✍️ 오늘의 묵상</h2>
+        <form id="meditationForm">
+            <div class="form-group">
+                <label for="date">📅 날짜</label>
+                <input type="date" id="date" required>
+            </div>
+            <div class="form-group">
+                <label for="verse">📖 성경 구절</label>
+                <input type="text" id="verse" placeholder="예: 시편 23편 1절" required>
+            </div>
+            <div class="form-group">
+                <label for="content">💭 묵상 내용</label>
+                <textarea id="content" placeholder="오늘 말씀을 통해 느낀 점을 적어보세요..." required></textarea>
+            </div>
+            <button type="submit" class="submit-btn">🌿 정원에 심기</button>
+        </form>
+    </section>
+
+    <!-- 기록 리스트 -->
+    <section class="list-section">
+        <h2 class="list-title">🌸 나의 묵상 기록</h2>
+        <div class="record-list" id="recordList">
+            <!-- 기록 카드들이 여기에 동적으로 추가됨 -->
+        </div>
+    </section>
+
+    <!-- 토스트 메시지 -->
+    <div class="toast" id="toast"></div>
+
+    <!-- 삭제 확인 모달 -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <div class="modal-emoji">🗑️</div>
+            <h3>정말 삭제할까요?</h3>
+            <p>삭제하면 되돌릴 수 없어요</p>
+            <div class="modal-buttons">
+                <button class="modal-btn cancel" id="cancelDelete">아니오</button>
+                <button class="modal-btn confirm" id="confirmDelete">예, 삭제</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 로그인 모달 -->
+    <div class="login-modal-overlay" id="loginModalOverlay">
+        <div class="login-modal">
+            <div class="login-modal-emoji" id="loginEmoji">🔐</div>
+            <h3 id="loginTitle">관리자 로그인</h3>
+            <p id="loginDesc">비밀번호를 입력해주세요</p>
+            <input type="password" class="login-input" id="passwordInput" placeholder="••••" maxlength="10">
+            <div class="login-modal-buttons">
+                <button class="login-btn cancel" id="cancelLogin">취소</button>
+                <button class="login-btn submit" id="submitLogin">로그인</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 관리자 버튼 (우하단 고정) -->
+    <button class="admin-btn" id="adminBtn" onclick="toggleAdminStatus()" title="관리자">
+        🔒
+    </button>
+
+    <script type="module">
+        // ============================================
+        // Firebase 설정 및 초기화
+        // ============================================
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-analytics.js";
+        import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, query, orderBy } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        // Firebase 설정
+        const firebaseConfig = {
+            apiKey: "AIzaSyDjkQra_9cGQ4bo_3z9xjjfOpxWWLZDqos",
+            authDomain: "bible-diary-85ff6.firebaseapp.com",
+            projectId: "bible-diary-85ff6",
+            storageBucket: "bible-diary-85ff6.firebasestorage.app",
+            messagingSenderId: "852946703324",
+            appId: "1:852946703324:web:267558f40623fe95353519",
+            measurementId: "G-EWS917GEQ3"
+        };
+
+        // Firebase 초기화
+        const app = initializeApp(firebaseConfig);
+        const analytics = getAnalytics(app);
+        const db = getFirestore(app);
+
+        // ============================================
+        // 데이터 관리
+        // ============================================
+        const COLLECTION_NAME = 'meditations';
+        const ADMIN_PASSWORD = '1026';  // 관리자 비밀번호
+        let records = [];
+        let deleteTargetId = null;
+        let isLoggedIn = false;  // 로그인 상태
+
+        // 초기화
+        document.addEventListener('DOMContentLoaded', async () => {
+            checkLoginStatus();
+            setTodayDate();
+            await loadRecords();
+            renderRecords();
+            updateGarden();
+            setupLoginModal();
+        });
+
+        // 로그인 상태 확인 (세션스토리지 사용)
+        function checkLoginStatus() {
+            isLoggedIn = sessionStorage.getItem('adminLoggedIn') === 'true';
+            updateUIForLoginStatus();
+        }
+
+        // 로그인 상태에 따른 UI 업데이트
+        function updateUIForLoginStatus() {
+            const formSection = document.getElementById('formSection');
+            const loginNotice = document.getElementById('loginNotice');
+            const adminBtn = document.getElementById('adminBtn');
+
+            if (isLoggedIn) {
+                formSection.classList.remove('hidden');
+                loginNotice.classList.add('hidden');
+                adminBtn.classList.add('logged-in');
+                adminBtn.innerHTML = '🔓';
+                adminBtn.title = '로그아웃';
+            } else {
+                formSection.classList.add('hidden');
+                loginNotice.classList.remove('hidden');
+                adminBtn.classList.remove('logged-in');
+                adminBtn.innerHTML = '🔒';
+                adminBtn.title = '관리자 로그인';
+            }
+            
+            // 삭제 버튼 표시/숨김
+            renderRecords();
+        }
+
+        // 관리자 버튼 클릭 처리
+        window.toggleAdminStatus = function() {
+            if (isLoggedIn) {
+                // 로그아웃
+                isLoggedIn = false;
+                sessionStorage.removeItem('adminLoggedIn');
+                updateUIForLoginStatus();
+                showToast('로그아웃 되었어요 👋');
+            } else {
+                // 로그인 모달 열기
+                openLoginModal();
+            }
+        }
+
+        // 로그인 모달 열기
+        window.openLoginModal = function() {
+            document.getElementById('loginModalOverlay').classList.add('show');
+            document.getElementById('passwordInput').value = '';
+            document.getElementById('passwordInput').classList.remove('error');
+            document.getElementById('passwordInput').focus();
+        }
+
+        // 로그인 모달 닫기
+        function closeLoginModal() {
+            document.getElementById('loginModalOverlay').classList.remove('show');
+        }
+
+        // 로그인 모달 이벤트 설정
+        function setupLoginModal() {
+            // 취소 버튼
+            document.getElementById('cancelLogin').addEventListener('click', closeLoginModal);
+            
+            // 로그인 버튼
+            document.getElementById('submitLogin').addEventListener('click', attemptLogin);
+            
+            // 엔터키로 로그인
+            document.getElementById('passwordInput').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    attemptLogin();
+                }
+            });
+            
+            // 모달 바깥 클릭시 닫기
+            document.getElementById('loginModalOverlay').addEventListener('click', (e) => {
+                if (e.target.id === 'loginModalOverlay') {
+                    closeLoginModal();
+                }
+            });
+        }
+
+        // 로그인 시도
+        function attemptLogin() {
+            const input = document.getElementById('passwordInput');
+            const password = input.value;
+            
+            if (password === ADMIN_PASSWORD) {
+                isLoggedIn = true;
+                sessionStorage.setItem('adminLoggedIn', 'true');
+                closeLoginModal();
+                updateUIForLoginStatus();
+                showToast('관리자로 로그인했어요 🌿');
+            } else {
+                input.classList.add('error');
+                input.value = '';
+                showToast('비밀번호가 틀렸어요 😅');
+                setTimeout(() => {
+                    input.classList.remove('error');
+                }, 500);
+            }
+        }
+
+        // 오늘 날짜 설정
+        function setTodayDate() {
+            const today = new Date();
+            const yyyy = today.getFullYear();
+            const mm = String(today.getMonth() + 1).padStart(2, '0');
+            const dd = String(today.getDate()).padStart(2, '0');
+            document.getElementById('date').value = `${yyyy}-${mm}-${dd}`;
+        }
+
+        // Firebase Firestore에서 불러오기
+        async function loadRecords() {
+            try {
+                showToast('데이터 불러오는 중... 📚');
+                const q = query(collection(db, COLLECTION_NAME), orderBy('createdAt', 'desc'));
+                const querySnapshot = await getDocs(q);
+                records = [];
+                querySnapshot.forEach((docSnap) => {
+                    records.push({
+                        id: docSnap.id,
+                        ...docSnap.data()
+                    });
+                });
+            } catch (error) {
+                console.error('데이터 불러오기 실패:', error);
+                showToast('데이터를 불러오지 못했어요 😢');
+            }
+        }
+
+        // Firebase Firestore에 저장
+        async function saveRecord(record) {
+            try {
+                const docRef = await addDoc(collection(db, COLLECTION_NAME), {
+                    date: record.date,
+                    verse: record.verse,
+                    content: record.content,
+                    createdAt: new Date().toISOString()
+                });
+                return docRef.id;
+            } catch (error) {
+                console.error('저장 실패:', error);
+                showToast('저장에 실패했어요 😢');
+                return null;
+            }
+        }
+
+        // Firebase Firestore에서 삭제
+        async function deleteRecord(id) {
+            try {
+                await deleteDoc(doc(db, COLLECTION_NAME, id));
+                return true;
+            } catch (error) {
+                console.error('삭제 실패:', error);
+                showToast('삭제에 실패했어요 😢');
+                return false;
+            }
+        }
+
+        // 정원 상태 업데이트
+        function updateGarden() {
+            const count = records.length;
+            const display = document.getElementById('gardenDisplay');
+            const status = document.getElementById('gardenStatus');
+            const totalCount = document.getElementById('totalCount');
+            
+            totalCount.textContent = count;
+
+            // 성장 단계 결정
+            let emoji, statusText;
+            
+            if (count === 0) {
+                emoji = '🌱';
+                statusText = '첫 묵상을 시작해보세요';
+            } else if (count < 3) {
+                emoji = '🌱';
+                statusText = '작은 씨앗이 싹을 틔웠어요';
+            } else if (count < 7) {
+                emoji = '🌿';
+                statusText = '새싹이 자라고 있어요';
+            } else if (count < 15) {
+                emoji = '🌳';
+                statusText = '정원에 나무가 자랐어요';
+            } else if (count < 30) {
+                emoji = '🌳🌸';
+                statusText = '꽃이 피기 시작했어요';
+            } else if (count < 50) {
+                emoji = '🌳🍎🌸';
+                statusText = '열매가 맺혔어요';
+            } else {
+                emoji = '🌳🍎🌸🦋';
+                statusText = '아름다운 정원이 완성되었어요!';
+            }
+
+            display.textContent = emoji;
+            status.textContent = statusText;
+        }
+
+        // 기록 렌더링
+        function renderRecords() {
+            const list = document.getElementById('recordList');
+            
+            if (records.length === 0) {
+                list.innerHTML = `
+                    <div class="empty-message">
+                        <span class="emoji">🌱</span>
+                        아직 기록이 없어요<br>
+                        첫 묵상을 시작해보세요!
+                    </div>
+                `;
+                return;
+            }
+
+            // 최신순 정렬
+            const sorted = [...records].sort((a, b) => 
+                new Date(b.date) - new Date(a.date) || new Date(b.createdAt) - new Date(a.createdAt)
+            );
+
+            // 로그인 상태에 따라 삭제 버튼 표시 여부 결정
+            const deleteButtonHtml = isLoggedIn 
+                ? (id) => `<button class="delete-btn" onclick="openDeleteModal('${id}')" title="삭제">×</button>`
+                : () => '';
+
+            list.innerHTML = sorted.map(record => `
+                <div class="record-card" data-id="${record.id}">
+                    <div class="record-card-header">
+                        <span class="record-date">${formatDate(record.date)}</span>
+                        ${deleteButtonHtml(record.id)}
+                    </div>
+                    <div class="record-verse">📖 ${escapeHtml(record.verse)}</div>
+                    <div class="record-content">${escapeHtml(record.content)}</div>
+                </div>
+            `).join('');
+        }
+
+        // 날짜 포맷팅
+        function formatDate(dateStr) {
+            const date = new Date(dateStr);
+            const year = date.getFullYear();
+            const month = date.getMonth() + 1;
+            const day = date.getDate();
+            const weekdays = ['일', '월', '화', '수', '목', '금', '토'];
+            const weekday = weekdays[date.getDay()];
+            return `${year}년 ${month}월 ${day}일 (${weekday})`;
+        }
+
+        // XSS 방지
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // 폼 제출 처리
+        document.getElementById('meditationForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const date = document.getElementById('date').value;
+            const verse = document.getElementById('verse').value.trim();
+            const content = document.getElementById('content').value.trim();
+
+            if (!date || !verse || !content) {
+                showToast('모든 항목을 입력해주세요 ✍️');
+                return;
+            }
+
+            const newRecord = {
+                date,
+                verse,
+                content
+            };
+
+            showToast('저장 중... 🌱');
+            const docId = await saveRecord(newRecord);
+            
+            if (docId) {
+                records.push({
+                    id: docId,
+                    ...newRecord,
+                    createdAt: new Date().toISOString()
+                });
+                renderRecords();
+                updateGarden();
+
+                // 폼 초기화
+                document.getElementById('verse').value = '';
+                document.getElementById('content').value = '';
+                setTodayDate();
+
+                showToast('묵상이 정원에 심어졌어요 🌿');
+            }
+        });
+
+        // 삭제 모달 열기
+        window.openDeleteModal = function(id) {
+            deleteTargetId = id;
+            document.getElementById('modalOverlay').classList.add('show');
+        }
+
+        // 삭제 모달 닫기
+        function closeDeleteModal() {
+            deleteTargetId = null;
+            document.getElementById('modalOverlay').classList.remove('show');
+        }
+
+        // 삭제 취소
+        document.getElementById('cancelDelete').addEventListener('click', closeDeleteModal);
+
+        // 삭제 확인
+        document.getElementById('confirmDelete').addEventListener('click', async () => {
+            if (deleteTargetId) {
+                showToast('삭제 중... 🗑️');
+                const success = await deleteRecord(deleteTargetId);
+                if (success) {
+                    records = records.filter(r => r.id !== deleteTargetId);
+                    renderRecords();
+                    updateGarden();
+                    showToast('기록이 삭제되었어요');
+                }
+            }
+            closeDeleteModal();
+        });
+
+        // 모달 바깥 클릭시 닫기
+        document.getElementById('modalOverlay').addEventListener('click', (e) => {
+            if (e.target.id === 'modalOverlay') {
+                closeDeleteModal();
+            }
+        });
+
+        // 토스트 메시지
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
